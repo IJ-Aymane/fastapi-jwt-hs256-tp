@@ -1,0 +1,8 @@
+services:
+  jwt-api:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-cle_secrete_tp_jwt}

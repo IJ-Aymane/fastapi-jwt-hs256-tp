@@ -99,13 +99,13 @@ def register(data: RegisterRequest):
 
 
 @app.get("/profile")
-def profile(Authorization: str | None = Header(default=None)):
+def profile(Authorization: str):
     payload = verify_token(Authorization)
     return {"user": payload.get("sub"), "role": payload.get("role")}
 
 
 @app.get("/reports")
-def reports(Authorization: str | None = Header(default=None)):
+def reports(Authorization: str ):
     payload = verify_token(Authorization)
     role = payload.get("role")
     if role not in ["analyst", "admin"]:
